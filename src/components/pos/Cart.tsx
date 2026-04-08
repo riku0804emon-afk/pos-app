@@ -63,7 +63,7 @@ function CartItem({
   );
 }
 
-export default function Cart() {
+export default function Cart({ onCheckout }: { onCheckout: () => void }) {
   const cart = usePosStore((s) => s.cart);
   const clearCart = usePosStore((s) => s.clearCart);
   const getSubtotal = usePosStore((s) => s.getSubtotal);
@@ -170,6 +170,7 @@ export default function Cart() {
         <button
           type="button"
           disabled={isEmpty}
+          onClick={onCheckout}
           className="flex h-14 w-full items-center justify-center rounded-2xl bg-[#22c55e] text-lg font-bold text-white transition-colors active:bg-[#16a34a] disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="お会計に進む"
         >
